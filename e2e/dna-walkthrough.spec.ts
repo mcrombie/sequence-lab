@@ -9,6 +9,19 @@ test('coached DNA journey explains outcomes and resumes the exact saved activity
   await page.goto('/');
   await page.getByRole('button', { name: 'Begin your journey' }).click();
   await expect(page.getByRole('heading', { name: 'Start with a question.' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Nucleus & DNA/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.getByRole('button', { name: /Surface receptor/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: /Surface receptor/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.locator('.atlas-explanation')).toContainText(
+    'simplified receptor at the cell surface',
+  );
   await page.screenshot({ path: 'artifacts/dna-guide-intro.png', fullPage: true });
   await page.getByRole('button', { name: 'Next: DNA letters' }).click();
   await expect(
@@ -85,7 +98,15 @@ test('all walkthrough steps fit mobile and pass accessibility checks after inter
   const report = [];
   for (let index = 0; index < 6; index++) {
     await steps.nth(index).click();
-    if (index === 0) await page.getByRole('button', { name: 'Define receptor' }).click();
+    if (index === 0) {
+      await page.getByRole('button', { name: 'Define receptor' }).click();
+      await page.getByRole('button', { name: /Cell boundary/ }).click();
+      await expect(page.getByRole('button', { name: /Cell boundary/ })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await page.screenshot({ path: 'artifacts/cell-atlas-mobile.png', fullPage: true });
+    }
     if (index === 1) await page.getByRole('button', { name: 'Inspect one letter' }).click();
     if (index === 2) await page.getByRole('button', { name: 'Make the RNA message' }).click();
     if (index === 3) await page.getByRole('button', { name: 'Read the RNA in threes' }).click();

@@ -4,6 +4,7 @@ import App from './App';
 import './styles.css';
 import './styles/readability.css';
 import './styles/walkthrough.css';
+import './styles/art.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

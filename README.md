@@ -86,6 +86,8 @@ npm run test:e2e
 
 ## Project layout
 
+The illustrations follow a scientific-atlas style: a shaded DNA helix, six module plates, and an interactive cell diagram with keyboard-operable annotations. Consistent nucleotide colors connect the helix to the walkthrough's letter and codon views. The artwork is original, responsive SVG and CSS, with no external image requests. Diagrams show simplified relationships rather than atomic structures or microscopy. See [art direction](docs/ART_DIRECTION.md) for the palette and visual conventions.
+
 ```text
 src/
   content/       Lessons, questions, glossary, research briefs, and source registry

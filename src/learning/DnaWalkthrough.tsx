@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, Check, Pause, RotateCcw } from 'lucide-react';
 import InlineTerm from '../components/InlineTerm';
+import CellAtlas from '../components/art/CellAtlas';
 import { Detail, SourceLinks } from '../components/Shared';
 import { aminoNames, transcribe, translate } from '../science/sequence';
 import { describeGuideChange, GUIDE_DNA, guideSequence, guideSteps, initialDnaGuide } from './dna';
@@ -29,7 +30,7 @@ function SequenceStrip({
         {[...sequence].map((base, i) => (
           <span
             key={i}
-            className={`${base === 'U' ? 'rna-base' : ''} ${highlight && i === 5 ? 'changed-base' : ''}`}
+            className={`base-${base.toLowerCase()} ${base === 'U' ? 'rna-base' : ''} ${highlight && i === 5 ? 'changed-base' : ''}`}
           >
             {base}
           </span>
@@ -50,53 +51,6 @@ function Chain({ protein, changed = false }: { protein: string; changed?: boolea
         </li>
       ))}
     </ol>
-  );
-}
-
-function CellPicture() {
-  return (
-    <svg
-      className="guide-cell"
-      viewBox="0 0 440 235"
-      role="img"
-      aria-label="A simplified human immune cell. DNA is inside the nucleus; a receptor is at the cell surface."
-    >
-      <ellipse cx="212" cy="116" rx="115" ry="94" fill="#e7eee2" stroke="#53705b" strokeWidth="2" />
-      <ellipse cx="210" cy="115" rx="53" ry="47" fill="#eae3f0" stroke="#796189" strokeWidth="2" />
-      <path
-        d="M195 88 C230 96 190 116 224 137 M224 88 C190 96 230 116 195 137"
-        stroke="#5c486b"
-        strokeWidth="3"
-        fill="none"
-      />
-      <path d="M202 96 H217 M201 111 H218 M201 127 H218" stroke="#5c486b" strokeWidth="2" />
-      <path
-        d="M320 87 L343 76 L348 56 M343 76 L363 81"
-        stroke="#90602c"
-        strokeWidth="6"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <path
-        d="M270 25 L242 87 M130 207 L198 132 M80 116 H95 M374 109 L348 84"
-        stroke="#627066"
-        fill="none"
-      />
-      <g fill="#263b32" fontSize="15" fontFamily="Segoe UI, sans-serif">
-        <text x="23" y="120">
-          Cell
-        </text>
-        <text x="248" y="16">
-          Nucleus
-        </text>
-        <text x="55" y="222">
-          DNA inside
-        </text>
-        <text x="337" y="130">
-          Receptor
-        </text>
-      </g>
-    </svg>
   );
 }
 
@@ -169,9 +123,9 @@ export default function DnaWalkthrough({
             <p>
               How can researchers compare the many different immune cells in a sample? One approach
               is to measure sequences associated with their{' '}
-              <InlineTerm term="receptor">receptors</InlineTerm>.
+              <InlineTerm term="receptor">receptors.</InlineTerm>
             </p>
-            <CellPicture />
+            <CellAtlas />
             <div className="guide-takeaway">
               <strong>Your goal for today</strong>
               <p>
@@ -264,7 +218,13 @@ export default function DnaWalkthrough({
                   {translate(GUIDE_DNA).codons.map((codon, i) => (
                     <div key={codon.position} className={codon.amino === '*' ? 'guide-stop' : ''}>
                       <small>Group {i + 1}</small>
-                      <code>{transcribe(codon.dna)}</code>
+                      <code>
+                        {[...transcribe(codon.dna)].map((base, index) => (
+                          <span key={index} className={`base-${base.toLowerCase()}`}>
+                            {base}
+                          </span>
+                        ))}
+                      </code>
                       <ArrowRight size={16} />
                       <strong>{aminoNames[codon.amino]}</strong>
                       <span>

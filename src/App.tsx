@@ -108,18 +108,27 @@ function HomePage({
           </div>
         </div>
         <div className="hero-science">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="hero-label label-top">
-            <span>01 / THE STARTING POINT</span>
-            <b>Four letters. A world of possibility.</b>
+          <div className="hero-plate-heading">
+            <span>FIG. 01</span>
+            <span>THE DNA DOUBLE HELIX</span>
           </div>
-          <Helix />
-          <div className="hero-label label-bottom">
-            <span>A—T &nbsp; C—G</span>
-            <small>Complementary bases, connected lives.</small>
+          <div className="hero-helix-stage">
+            <Helix dark />
           </div>
-          <div className="floating-note">DNA → RNA → protein</div>
+          <div className="hero-plate-key" role="group" aria-label="Complementary DNA base pairs">
+            <span>
+              <b className="base-a">A</b>
+              <i>↔</i>
+              <b className="base-t">T</b>
+            </span>
+            <span>
+              <b className="base-c">C</b>
+              <i>↔</i>
+              <b className="base-g">G</b>
+            </span>
+          </div>
+          <p className="hero-plate-caption">Two strands. Complementary pairs.</p>
+          <small className="hero-plate-note">Illustrated structure · not to scale</small>
         </div>
       </section>
       <section className="learning-path" id="learning-path">

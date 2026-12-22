@@ -1,0 +1,498 @@
+/* Scientific atlas: luminous specimen colors, paper surfaces, explicit labels. */
+.base-a {
+  --base-light: #fff0c4;
+  --base-fill: #edbd63;
+  --base-ink: #65420d;
+  --base-edge: #bf913f;
+}
+.base-t {
+  --base-light: #ffe6dd;
+  --base-fill: #eba18c;
+  --base-ink: #793a2b;
+  --base-edge: #ba7462;
+}
+.base-c {
+  --base-light: #d5f5eb;
+  --base-fill: #79c9bd;
+  --base-ink: #17554f;
+  --base-edge: #4b998e;
+}
+.base-g {
+  --base-light: #eee0ff;
+  --base-fill: #bda4e1;
+  --base-ink: #543976;
+  --base-edge: #9472ba;
+}
+.base-u {
+  --base-light: #def3ff;
+  --base-fill: #92c8df;
+  --base-ink: #2c536d;
+  --base-edge: #649bb5;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+  background: linear-gradient(115deg, #f6f5e9, #eaf0e3);
+  border: 1px solid #d7e2d4;
+  border-radius: 18px;
+  min-height: 450px;
+  box-shadow: 0 8px 35px #224c3010;
+}
+.hero-copy {
+  padding: 42px 34px;
+  min-width: 0;
+}
+.hero h1 {
+  font-size: clamp(36px, 3.4vw, 50px);
+  line-height: 1.14;
+}
+.hero h1 em {
+  color: #24766b;
+}
+.hero-copy > p:not(.eyebrow) {
+  font-size: 14px;
+}
+.hero-science {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(ellipse at 40% 32%, #28605d 0, #153f42 56%, #102f35 100%);
+  min-height: 450px;
+  padding: 23px 25px 20px;
+  border-left: 1px solid #345e58;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero-science::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#c8e8c1 0.65px, transparent 0.65px);
+  background-size: 15px 15px;
+  opacity: 0.1;
+  z-index: -1;
+}
+.hero-plate-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  color: #d2e6d5;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  font-family: Consolas, monospace;
+}
+.hero-helix-stage {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  position: relative;
+  width: 100%;
+  min-height: 310px;
+}
+.hero-helix-stage::before {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  max-width: 90%;
+  border: 1px solid #bde0c423;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px #bde0c406,
+    0 0 0 29px #bde0c40a;
+}
+.hero-helix-stage .helix {
+  position: relative;
+  display: block;
+  width: min(100%, 310px);
+  height: 338px;
+  margin: 0;
+  transform: none;
+  left: auto;
+  top: auto;
+  opacity: 1;
+  filter: drop-shadow(5px 12px 8px #041d2566);
+}
+.hero-plate-key {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+  margin-top: 7px;
+}
+.hero-plate-key > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hero-plate-key b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 28px;
+  border-radius: 5px;
+  color: var(--base-ink);
+  background: linear-gradient(135deg, var(--base-light), var(--base-fill));
+  box-shadow: inset 0 1px #ffffffaa;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+}
+.hero-plate-key i {
+  color: #accbc0;
+  font-style: normal;
+  font-size: 13px;
+}
+.hero-plate-caption {
+  color: #edf5e7;
+  font-family: var(--serif);
+  font-size: 16px;
+  margin: 13px 0 3px;
+}
+.hero-plate-note {
+  color: #b8d3ca;
+  font-size: 9px;
+  letter-spacing: 0.6px;
+}
+.module-card {
+  border-radius: 13px;
+  border-color: #d6e1d5;
+  background: linear-gradient(180deg, var(--tone) 0, #fff 78%);
+}
+.module-card:hover {
+  box-shadow: 0 9px 28px #284b2c14;
+}
+.module-card .plate-art {
+  width: 100%;
+  height: 165px;
+  margin: 3px 0 0;
+  background: transparent;
+  transition: transform 0.25s ease;
+}
+.module-card:hover .plate-art {
+  transform: translateY(-2px) scale(1.025);
+}
+.card-top {
+  padding-top: 20px;
+}
+.card-content {
+  position: relative;
+  background: linear-gradient(0deg, #fff, #ffffff00);
+}
+.tone-sage {
+  --tone: #e8f1e5;
+}
+.tone-lavender {
+  --tone: #eee8f7;
+}
+.tone-sand {
+  --tone: #f7edda;
+}
+.tone-blue {
+  --tone: #e3eff0;
+}
+.tone-rose {
+  --tone: #f6e8e3;
+}
+.cell-atlas {
+  margin: 26px 0;
+  padding: 19px 22px 17px;
+  border: 1px solid #d7e6dc;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 50% 22%, #f4f8e9, #f0f6ef 55%, #f9faf5);
+}
+.atlas-plate-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  color: #496b5c;
+}
+.atlas-plate-heading > span:last-child {
+  letter-spacing: 0.3px;
+  color: #5c7465;
+}
+.atlas-cell-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 620px;
+  margin: 4px auto 10px;
+}
+.atlas-part-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.atlas-part {
+  --part: #11666b;
+  --part-tint: #def2ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 7px;
+  min-height: 46px;
+  border: 1px solid #cddcd2;
+  border-radius: 7px;
+  color: #3e5b50;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #ffffffb8;
+}
+.atlas-nucleus {
+  --part: #7850a3;
+  --part-tint: #eee3fa;
+}
+.atlas-receptor {
+  --part: #9a5e16;
+  --part-tint: #fbedd2;
+}
+.atlas-part > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--part);
+  border: 1px solid var(--part);
+  font-size: 11px;
+}
+.atlas-part[aria-pressed='true'] {
+  color: var(--part);
+  background: var(--part-tint);
+  border-color: var(--part);
+  font-weight: 600;
+}
+.atlas-part[aria-pressed='true'] > span {
+  color: #fff;
+  background: var(--part);
+}
+.cell-atlas .atlas-explanation {
+  color: #415d50;
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 17px 0 12px;
+  min-height: 73px;
+}
+.cell-atlas figcaption > small {
+  display: block;
+  font-size: 10px;
+  color: #607164;
+}
+.guide-bases > span {
+  position: relative;
+  color: var(--base-ink);
+  border-color: var(--base-edge);
+  background: linear-gradient(145deg, var(--base-light), var(--base-fill));
+  box-shadow:
+    inset 0 2px 1px #ffffffc4,
+    0 2px 3px #29483d0a;
+  font-weight: 600;
+}
+.guide-bases > .changed-base {
+  color: var(--base-ink);
+  background: linear-gradient(145deg, var(--base-light), var(--base-fill));
+  outline: 2px solid #70501e;
+  outline-offset: 3px;
+  border-width: 1px;
+  border-color: var(--base-edge);
+  box-shadow:
+    inset 0 2px #ffffffcc,
+    0 0 0 5px #f9e4b8;
+}
+.guide-codons > div {
+  background: linear-gradient(150deg, #fff, #f0eaf8);
+  border-color: #c9b7dc;
+  box-shadow: 0 4px 12px #65448108;
+}
+.guide-codons code {
+  display: flex;
+  gap: 3px;
+  letter-spacing: 0;
+}
+.guide-codons code > span {
+  color: var(--base-ink);
+  background: linear-gradient(145deg, var(--base-light), var(--base-fill));
+  border: 1px solid var(--base-edge);
+  box-shadow: inset 0 1px #ffffffb8;
+  font-size: 23px;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+.guide-codons > .guide-stop {
+  background: linear-gradient(150deg, #fff9ed, #f9e8c6);
+  border-color: #d3ae6e;
+}
+.guide-chain {
+  position: relative;
+  isolation: isolate;
+}
+.guide-chain::before {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, #71b7a1, #a1c6ab);
+  z-index: -1;
+}
+.guide-chain li {
+  background: radial-gradient(ellipse at 30% 0%, #fafff2, #dceccf 70%, #c4ddbd);
+  border-color: #9cbea0;
+  box-shadow:
+    inset 0 2px 1px #fff,
+    0 3px 8px #2a54300c;
+}
+.guide-chain li > span {
+  background: #c5dfbd;
+  color: #365a2a;
+  border: 1px solid #b2cda8;
+}
+.guide-chain .changed-amino {
+  background: radial-gradient(ellipse at 30% 0%, #fff8df, #f4d38c 75%, #e7b75d);
+  border-color: #a9792d;
+}
+.guide-chain .changed-amino > span {
+  background: #efd092;
+  border-color: #cda550;
+  color: #684a1a;
+}
+.guide-card {
+  border-color: #d5e1d2;
+  box-shadow: 0 5px 22px #2b513507;
+}
+.guide-sequence figcaption {
+  color: #325749;
+}
+.guide-map button[aria-current='step'] {
+  background: linear-gradient(135deg, #e5f0df, #d9e9d2);
+  border-color: #adc7a3;
+}
+.population-svg {
+  background: radial-gradient(ellipse at 45% 40%, #f8fbf0, #eef4ea);
+  border: 1px solid #d8e4d2;
+}
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.12fr) minmax(260px, 1fr);
+  }
+  .hero-copy {
+    padding: 32px 27px;
+  }
+  .hero-science {
+    padding: 20px 17px;
+  }
+  .hero h1 {
+    font-size: 39px;
+  }
+  .hero-plate-heading {
+    font-size: 8px;
+    letter-spacing: 1.1px;
+  }
+}
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-science {
+    min-height: 340px;
+    border-left: 0;
+    border-top: 1px solid #345e58;
+  }
+  .hero-helix-stage {
+    min-height: 240px;
+  }
+  .hero-helix-stage .helix {
+    height: 250px;
+    width: 240px;
+  }
+  .hero-copy {
+    padding: 32px;
+  }
+  .hero-copy > p:not(.eyebrow) {
+    max-width: 100%;
+  }
+  .hero-plate-heading {
+    font-size: 9px;
+  }
+  .atlas-part {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    border-radius: 13px;
+  }
+  .hero-copy {
+    padding: 28px 23px;
+  }
+  .hero h1 {
+    font-size: 38px;
+  }
+  .hero-copy > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .hero-science {
+    min-height: 340px;
+    padding: 20px;
+  }
+  .hero-plate-caption {
+    font-size: 15px;
+  }
+  .module-card .plate-art {
+    height: 165px;
+  }
+  .cell-atlas {
+    margin: 23px -6px;
+    padding: 14px 10px;
+  }
+  .atlas-plate-heading {
+    font-size: 8px;
+    letter-spacing: 0.6px;
+  }
+  .atlas-plate-heading > span:last-child {
+    display: none;
+  }
+  .atlas-cell-picture {
+    width: calc(100% + 16px);
+    max-width: none;
+    margin: 8px -8px 12px;
+  }
+  .atlas-part-controls {
+    gap: 5px;
+  }
+  .atlas-part {
+    padding: 9px 4px;
+    font-size: 10px;
+  }
+  .cell-atlas .atlas-explanation {
+    font-size: 13px;
+    min-height: 118px;
+  }
+  .guide-codons code > span {
+    font-size: 21px;
+  }
+  .guide-bases > .changed-base {
+    outline-offset: 1px;
+    box-shadow:
+      inset 0 1px #ffffffcc,
+      0 0 0 3px #f9e4b8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-card:hover {
+    transform: none;
+  }
+  .module-card .plate-art {
+    transition: none;
+  }
+  .module-card:hover .plate-art {
+    transform: none;
+  }
+}
