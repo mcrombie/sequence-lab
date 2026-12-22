@@ -1,0 +1,365 @@
+/* Comfortable scientific labels and captions across the responsive layouts. */
+.brand-mark {
+  color: #dceac7;
+}
+.skip-link {
+  top: 10px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus {
+  width: auto;
+  height: auto;
+  padding: 14px;
+  overflow: visible;
+  clip-path: none;
+}
+.sidebar-bottom {
+  padding-top: 20px;
+}
+.module-nav-item {
+  min-height: 56px;
+}
+.nav-section-label {
+  margin-top: 20px;
+}
+.mode-switch {
+  margin-bottom: 23px;
+}
+.sidebar-note {
+  padding-top: 14px;
+}
+.control-value {
+  float: right;
+  font-size: 11px;
+  color: #395b2d;
+  font-weight: 600;
+}
+.hero-copy > p:not(.eyebrow) {
+  font-size: 14px;
+}
+.card-content p {
+  font-size: 12px;
+}
+.lab-heading p:last-child,
+.results-panel > p {
+  font-size: 13px;
+}
+.lesson-content > p:not(.eyebrow) {
+  font-size: 15px;
+}
+.model-note p,
+.interpretation p:last-child {
+  font-size: 12px;
+}
+.lab-heading > .button,
+.builder-toolbar > .button,
+.control-panel .small-copy {
+  font-size: 12px;
+}
+.source-links,
+.source-links a,
+.source-card p,
+.source-card small {
+  font-size: 11px;
+}
+.brand small {
+  font-size: 8px;
+  letter-spacing: 1.1px;
+}
+.hero-label b,
+.hero-label small {
+  font-size: 10px;
+}
+.module-summary li,
+.question legend,
+.quiz-option {
+  font-size: 14px;
+}
+.quiz .feedback p {
+  font-size: 13px;
+}
+.stat > span,
+.stat > small {
+  font-size: 11px;
+}
+.codon {
+  flex-basis: 62px;
+  max-width: 80px;
+}
+.codon > small {
+  font-size: 10px;
+}
+.codon > em {
+  display: none;
+}
+.codon.inactive > b {
+  background: #edf0e8;
+  color: #5f6e57;
+}
+.pipeline-stages button {
+  font-size: 12px;
+}
+.strand-title,
+.peptide > span,
+.peptide > small,
+.clone-legend span {
+  font-size: 12px;
+}
+.segment-option code {
+  font-size: 14px;
+  letter-spacing: 0.7px;
+}
+.segment-option strong {
+  font-size: 12px;
+}
+.junction-controls label,
+.builder-toolbar > label {
+  font-size: 12px;
+}
+.assembled-part code {
+  font-size: 15px;
+}
+.junction-window code {
+  font-size: 15px;
+}
+.sequence-string {
+  font-size: 15px;
+}
+.chart-key span,
+.frequency-row > span,
+.frequency-row > span > b {
+  font-size: 11px;
+}
+.frequency-row {
+  grid-template-columns: 28px minmax(0, 1fr) 119px;
+}
+.chart-axis {
+  margin-left: 47px;
+  margin-right: 138px;
+}
+.clone-inspector span,
+.clone-inspector small {
+  font-size: 12px;
+}
+.approach-choices strong {
+  font-size: 13px;
+}
+.approach-choices small,
+.research-feedback > p,
+.inference-grid p {
+  font-size: 12px;
+}
+.visit-question p {
+  font-size: 14px;
+}
+.topbar-title {
+  letter-spacing: 1.4px;
+}
+.hero-label span,
+.hero-label b,
+.hero-label small {
+  color: #586d4c;
+}
+.floating-note {
+  color: #536e43;
+}
+
+@media (max-width: 1200px) {
+  .segment-option {
+    align-items: flex-start;
+  }
+  .segment-option input {
+    margin-top: 2px;
+  }
+  .segment-option code {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  .segment-option strong {
+    font-size: 11px;
+  }
+  .hero .eyebrow {
+    max-width: 270px;
+  }
+  .hero-label,
+  .floating-note {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .hero-copy {
+    flex-basis: 75%;
+  }
+  .hero-science > .helix {
+    opacity: 0.5;
+  }
+  .hero-meta {
+    max-width: 290px;
+  }
+  .brand small {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+}
+@media (max-width: 720px) {
+  .topbar-title {
+    font-size: 8px;
+    max-width: 180px;
+    letter-spacing: 0.6px;
+  }
+  .hero-copy {
+    flex-basis: 100%;
+    padding-right: 24px;
+  }
+  .hero-science {
+    display: none;
+  }
+  .module-heading .eyebrow {
+    font-size: 9px;
+  }
+  .module-tabs button {
+    font-size: 11px;
+  }
+  .experiment-prompt > span {
+    font-size: 10px;
+  }
+  .experiment-prompt p {
+    font-size: 12px;
+  }
+  .segment-libraries {
+    grid-template-columns: 1fr;
+  }
+  .segment-option > span {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .segment-option code {
+    margin: 0;
+    font-size: 13px;
+  }
+  .segment-option strong {
+    font-size: 12px;
+  }
+  .segment-library {
+    padding: 12px;
+  }
+  .segment-option {
+    padding: 12px;
+  }
+  .segment-libraries.two-segments {
+    grid-template-columns: 1fr;
+  }
+  .concept-flow {
+    gap: 17px;
+  }
+  .concept-node {
+    overflow-wrap: anywhere;
+  }
+  .concept-step small {
+    font-size: 10px;
+  }
+  .stat-row {
+    gap: 8px;
+  }
+  .stat {
+    padding: 13px 9px;
+  }
+  .stat > strong {
+    font-size: 24px;
+  }
+  .stat > span,
+  .stat > small {
+    font-size: 10px;
+  }
+  .pipeline-stages button {
+    font-size: 10px;
+  }
+  .frequency-row {
+    grid-template-columns: 23px minmax(0, 1fr) 106px;
+    gap: 6px;
+  }
+  .frequency-row > span,
+  .frequency-row > span > b {
+    font-size: 10px;
+  }
+  .chart-axis {
+    margin-left: 34px;
+    margin-right: 117px;
+  }
+  .sequence-string {
+    font-size: 14px;
+  }
+  .visit-question p {
+    font-size: 13px;
+  }
+  .hero .eyebrow {
+    max-width: none;
+  }
+  .lesson-content > p:not(.eyebrow) {
+    font-size: 14px;
+  }
+}
+@media (max-width: 440px) {
+  .hero h1 {
+    font-size: 36px;
+  }
+  .hero .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .hero-copy > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .topbar-title {
+    max-width: 135px;
+  }
+  .module-tabs button {
+    font-size: 10px;
+  }
+  .source-links,
+  .source-links a {
+    font-size: 11px;
+  }
+  .assembled-parts {
+    justify-content: flex-start;
+  }
+  .assembled-part code {
+    font-size: 12px;
+  }
+  .junction-window code {
+    font-size: 13px;
+  }
+  .codon {
+    flex-basis: 59px;
+  }
+  .control-panel > .button {
+    font-size: 12px;
+  }
+  .brand small {
+    font-size: 8px;
+  }
+}
+@media (min-width: 721px) and (max-height: 850px) {
+  .sidebar-note {
+    display: none;
+  }
+  .sidebar {
+    padding-top: 23px;
+  }
+  .brand {
+    margin-bottom: 24px;
+  }
+  .main-navigation {
+    gap: 3px;
+  }
+  .nav-divider {
+    margin-top: 12px;
+  }
+}

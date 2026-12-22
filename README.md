@@ -1,0 +1,101 @@
+# Sequence Lab: From DNA to the Immune Repertoire
+
+An independent, interactive biology field guide built for a beginner preparing to visit iRepertoire. It contains 28 short lessons, six working experiments, optional comprehension questions, a searchable glossary, and a printable visit guide.
+
+All sequences, counts, molecule pools, and gene-segment libraries used in the experiments are synthetic. No account, paid API, database, or scientific service is required. This project is not affiliated with or endorsed by iRepertoire.
+
+## Start the app
+
+Use Node.js 24 LTS and npm. Development and verification used Node 24.15.0 on Windows.
+
+On this Windows computer, you can also double-click **Start-Sequence-Lab.cmd**. It installs missing dependencies, starts the local server, and opens the app in your browser.
+
+```powershell
+cd C:\Users\Michael\Programs\typescript\sequence-lab
+npm ci
+npm run dev
+```
+
+Open the localhost address printed by Vite, normally **http://127.0.0.1:5173**. Dependencies are already installed in the delivered workspace, so `npm run dev` is enough there. Keep the terminal running; Ctrl+C stops the server.
+
+For a production build:
+
+```powershell
+npm run build
+npm run preview
+```
+
+The preview normally uses **http://127.0.0.1:4173**. Serve the generated `dist` directory over HTTP; do not double-click `dist/index.html`. Hash-based navigation supports direct lesson links and browser Back/Forward without server-side route configuration. The default build expects deployment at the origin root.
+
+After installation, the app runs locally without network access. Only external reference links need the internet. Fonts, diagrams, data, and calculations are local; there are no analytics or runtime API calls.
+
+## How to learn
+
+- **Guided path:** begin with Module 1. Each module has **Learn the idea**, **Try the experiment**, and **Reflect & review** tabs. Mark lessons read as you go, then mark a module complete whenever you are ready. Quizzes never block navigation.
+- **30-minute orientation:** choose this itinerary on the home page. Spend about 4, 4, 6, 5, 6, and 5 minutes in the six modules. Read the highlighted summary, try the experiment, and continue. Visit notes remain available afterward.
+- **2–3-hour foundation:** follow the 28 lessons and six experiments, using the optional details and questions. Suggested module times total about 160 minutes.
+- **Free exploration:** open any experiment immediately. Switch back to its lesson whenever a concept needs context.
+- **Glossary:** available from the top bar everywhere. Search by term or definition; Escape closes it.
+- **Prepare for your visit:** read the company summary and workflow, star conversation questions, and use **Print visit guide**. The full-course review is optional.
+
+Lesson checkmarks, user-marked module completion, mode, itinerary, and last module are saved in this browser's local storage under `sequence-lab.progress.v1`. They are specific to the browser and origin, so ports 5173 and 4173 have separate progress. Quiz choices, starred visit questions, and experiment settings are session interactions and are reset when their views are left. If storage is blocked, the app keeps working and tells you that progress is session-only.
+
+## What works
+
+| Module                  | Experiment             | What to try                                                                                                                                                                                               |
+| ----------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The language of life    | DNA Workbench          | Edit coding DNA, compare the antiparallel strand and reverse complement, transcribe, change reading frames, translate codons, and introduce substitutions or short indels. Explore a replication outcome. |
+| An army of individuals  | Immune Population      | Select a hypothetical target, vary presentation and activation signals, and follow selection, expansion, contraction, and a conceptual memory response.                                                   |
+| The genetic lottery     | Receptor Builder       | Choose among seven chain categories, assemble VJ or VDJ fragments, trim ends, add bases at joins, and inspect translation and an illustrative junction window.                                            |
+| From sample to sequence | Sequencing Pipeline    | Generate reads from 12 tagged molecules, vary depth/error/bias, inspect FASTA or FASTQ, filter by expected errors, group UMIs, compare consensuses, and align arbitrary short DNA sequences.              |
+| Read the repertoire     | Repertoire Explorer    | Edit clone counts, compare two samples, inspect Shannon entropy and clonality, sample reads reproducibly, explore V/J usage and length distributions, and demonstrate lost bulk chain pairing.            |
+| Inside iRepertoire      | A Researcher's Project | Match five hypothetical research questions to bulk, single-cell, BCR lineage, or calibrated gDNA approaches, with feedback about what the evidence supports.                                              |
+
+The company lessons distinguish arm-PCR, dam-PCR, RepSeq, RepSeq+, RepSeq IQ, and iPair using official public materials. The reference shelf records links and access dates; company performance claims are kept distinct from established biological mechanisms.
+
+## Scientific boundaries
+
+The purpose is to learn what scientists measure and how to interpret it, not to analyze real specimens.
+
+- **DNA:** the workbench accepts a short, already spliced coding fragment, uses the standard nuclear genetic code, and translates the selected frame to its first stop. It does not find authentic initiation sites, model regulatory sequences or RNA processing, or predict protein folding or function.
+- **Immunity:** target compatibility and cell-growth rules are assigned. They are not predictions from receptor sequence, and the simulated counts have no biological timescale.
+- **Recombination:** fragment names and sequences are invented. Assembly shows a simplified coding outcome and omits RAG mechanics, recombination signals, P additions, developmental selection, and most of the receptor. Only one D is represented, including for TCR δ. Frame and stop checks do not establish functional productivity.
+- **CDR3:** the builder highlights an illustrative anchor-inclusive junction neighborhood. Repertoire example peptides also include the conserved C/F anchors. AIRR's IMGT-style CDR3 excludes those anchors; both lengths are labeled where relevant. These are not authentic biological annotations.
+- **Sequencing:** amplification is a weighted-sampling proxy, reads are short full fragments, errors are substitutions, and Q scores are deliberately imperfect illustrative confidence values. UMIs are unique and error-free. Real UMI collisions, UMI errors, adapters, paired-end merging, and production annotation are omitted.
+- **Assignment:** the closest complete synthetic reference supplies V/D/J example labels. This is not independent germline segment assignment or a reconstruction of an iRepertoire pipeline.
+- **Repertoires:** eight predeclared single-chain clones are used. Known synthetic cell counts and sampled read counts are explicitly distinguished. Diversity estimates describe the observed distribution; they do not assess health, prove absolute cell expansion, establish antigen specificity, or recover an entire person's repertoire.
+- **Company material:** reviewed 2026-12-21. Product names, availability, and specifications can change. The older iRweb educational page and current navigation naming Intellimune are explicitly distinguished. No unpublished proprietary method or independent verification of company performance claims is asserted.
+
+There is no clinical validation or individual medical diagnosis. See [scientific model notes](docs/SCIENTIFIC_MODELS.md) for calculation and annotation conventions.
+
+## Verification
+
+```powershell
+npm test
+npm run build
+npm run test:e2e
+```
+
+- **30 unit and component tests:** codons, orientation, stop handling, mutations, assembly rules, alignment, entropy, sampling, FASTQ, quality filtering, UMI consensus, reference matching, local-storage recovery, quiz feedback, glossary behavior, and ungated navigation.
+- **Browser tests:** all six experiments, progress across reloads, glossary keyboard dismissal, visit review, and mobile layouts at 390 pixels. Tests use the production build and installed Microsoft Edge, in a separate headless profile.
+- **Accessibility:** automated WCAG A/AA checks of ten primary screens, plus semantic controls, visible focus, keyboard operation, reduced-motion support, and text alternatives. Automated checks are not a substitute for an independent accessibility evaluation.
+- Browser artifacts are written to ignored `artifacts/` and `test-results/` folders. `artifacts/accessibility.json` records the audit results; PNG files show desktop and mobile screens.
+
+`npm run test:e2e` expects Microsoft Edge. On another operating system, install a Playwright browser and change `channel: 'msedge'` in `playwright.config.ts` to your installed browser, or omit the channel to use Playwright Chromium. Browser tests require permission to start local processes. Vitest uses worker threads to avoid unnecessary process-fork restrictions.
+
+## Project layout
+
+```text
+src/
+  content/       Lessons, questions, glossary, research briefs, and source registry
+  science/       Pure calculations and deterministic synthetic models
+  experiments/   Six interactive lab views
+  components/    Original diagrams, shared UI, glossary, and visit guide
+  styles/        Experiment styles and readability refinements
+  App.tsx        Navigation and guided learning experience
+  state.ts       Validated local progress and route parsing
+e2e/             Production-browser and accessibility checks
+docs/            Scientific model conventions
+```
+
+React, TypeScript, Vite, plain CSS, original SVG illustrations, and Lucide icons. Core scientific functions are separate from the interface so their assumptions can be inspected and tested. Dependency versions are locked in `package-lock.json`. The application is self-contained and does not need a backend.
