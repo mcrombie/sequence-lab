@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
@@ -12,6 +12,7 @@ beforeEach(() => {
     this.setAttribute('open', '');
   };
 });
+afterEach(() => vi.restoreAllMocks());
 describe('essential learning behavior', () => {
   it('opens experiments without requiring quiz passes', async () => {
     render(<App />);
@@ -63,5 +64,82 @@ describe('essential learning behavior', () => {
     expect(within(screen.getByRole('dialog')).getByRole('heading', { name: 'UMI' })).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Close glossary' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+  it('offers inline definitions without leaving the walkthrough', async () => {
+    window.location.hash = '#/module/dna/learn';
+    render(<App />);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Next: DNA letters' }));
+    const term = screen.getByRole('button', { name: 'Define DNA' });
+    await user.click(term);
+    expect(term).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText(/A molecule that stores genetic information/)).toBeVisible();
+    await user.keyboard('{Escape}');
+    expect(term).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      screen.getByRole('heading', { name: 'Four letters, in a particular order.' }),
+    ).toBeVisible();
+    expect(screen.queryByLabelText(/Coding DNA/)).not.toBeInTheDocument();
+  });
+  it('keeps a prediction, edit, and exact walkthrough step across pause and remount', async () => {
+    window.location.hash = '#/module/dna/learn';
+    const view = render(<App />);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: /One small change/ }));
+    await user.click(screen.getByRole('radio', { name: 'The chain will change' }));
+    await user.click(screen.getByRole('button', { name: 'Change A to G' }));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'The DNA changed. The chain stayed the same.',
+    );
+    await user.click(screen.getByRole('button', { name: 'Try A to C instead' }));
+    expect(screen.getByRole('status')).toHaveTextContent('1 building block changed');
+    await user.click(screen.getByRole('button', { name: 'Pause here' }));
+    view.unmount();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Continue your journey' }));
+    expect(
+      await screen.findByRole('heading', { name: 'What will one changed letter do?' }),
+    ).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent('1 building block changed');
+    expect(JSON.parse(localStorage.getItem(storageKey)!).dnaGuide).toMatchObject({
+      step: 4,
+      prediction: 'different',
+      changedBase: 'C',
+    });
+  });
+  it('resumes full lessons and the editable workbench without resetting them', async () => {
+    window.location.hash = '#/module/dna/notes';
+    const user = userEvent.setup();
+    const view = render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Mark read & next lesson' }));
+    expect(screen.getByRole('heading', { name: 'Two strands, four bases' })).toBeVisible();
+    view.unmount();
+    const next = render(<App />);
+    expect(screen.getByRole('heading', { name: 'Two strands, four bases' })).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Open workbench' }));
+    fireEvent.change(await screen.findByLabelText(/Coding DNA/), {
+      target: { value: 'ATGGACTAA' },
+    });
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Reading frame' }), '1');
+    await user.click(screen.getByRole('button', { name: 'Sequence Lab home' }));
+    next.unmount();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Continue your journey' }));
+    expect(await screen.findByLabelText(/Coding DNA/)).toHaveValue('ATGGACTAA');
+    expect(screen.getByRole('combobox', { name: 'Reading frame' })).toHaveValue('1');
+    await user.click(screen.getByRole('button', { name: 'Reset experiment' }));
+    expect(screen.getByRole('combobox', { name: 'Reading frame' })).toHaveValue('0');
+  });
+  it('continues the walkthrough when browser storage cannot be written', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('Storage unavailable');
+    });
+    window.location.hash = '#/module/dna/learn';
+    render(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Next: DNA letters' }));
+    expect(
+      screen.getByRole('heading', { name: 'Four letters, in a particular order.' }),
+    ).toBeVisible();
+    expect(screen.getByText('Session progress only')).toBeVisible();
   });
 });

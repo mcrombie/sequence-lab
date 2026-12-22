@@ -1,0 +1,536 @@
+/* A quiet, single-concept surface for the first DNA lesson. */
+.dna-guide {
+  max-width: 880px;
+  margin: 0 auto;
+}
+.guide-topline,
+.guide-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.guide-topline {
+  margin: 26px 0 16px;
+}
+.guide-topline p {
+  margin: 0;
+}
+.guide-topline .text-button {
+  white-space: nowrap;
+}
+.guide-map {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 22px;
+}
+.guide-map button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 9px;
+  padding: 13px 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #536456;
+}
+.guide-map button > span {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 1px solid #b6c4b4;
+  background: #fff;
+}
+.guide-map button[aria-current='step'] {
+  background: #e7eee2;
+  border-color: #c0ceba;
+  color: #244d3d;
+  font-weight: 600;
+}
+.guide-map button[aria-current='step'] > span {
+  background: #244d3d;
+  color: #fff;
+  border-color: #244d3d;
+}
+.guide-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 34px;
+  box-shadow: 0 4px 18px #263b3204;
+}
+.guide-card h2 {
+  font-size: 31px;
+  line-height: 1.2;
+  scroll-margin-top: 24px;
+}
+.guide-card > p {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 65ch;
+}
+.guide-card .guide-location {
+  color: #526349;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 14px;
+}
+.guide-cell {
+  display: block;
+  width: min(100%, 470px);
+  height: auto;
+  margin: 10px auto 18px;
+}
+.guide-takeaway {
+  background: #f0f4ec;
+  border-left: 3px solid #728b62;
+  padding: 20px 23px;
+  border-radius: 0 8px 8px 0;
+  margin: 24px 0;
+}
+.guide-takeaway strong {
+  color: #244d3d;
+  font-size: 14px;
+}
+.guide-takeaway p {
+  margin: 7px 0 0;
+  font-size: 16px;
+}
+.guide-takeaway ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+  color: #3a4f3f;
+}
+.guide-takeaway li {
+  padding-left: 4px;
+  margin: 12px 0;
+  line-height: 1.7;
+}
+.guide-card .guide-caption {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #586151;
+  margin-top: 20px;
+}
+.term-trigger {
+  display: inline;
+  border: 0;
+  border-bottom: 1px dashed #53705b;
+  padding: 0 1px;
+  background: #eef3e8;
+  color: #244d3d;
+  font: inherit;
+  line-height: inherit;
+  font-weight: 600;
+  border-radius: 2px;
+}
+.term-trigger[aria-expanded='true'] {
+  background: #e5ddef;
+  color: #503865;
+}
+.term-definition {
+  display: block;
+  border-left: 3px solid #8a749a;
+  padding: 12px 15px;
+  background: #f5f0f8;
+  border-radius: 0 6px 6px 0;
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #493850;
+}
+.term-definition[hidden] {
+  display: none;
+}
+.guide-sequence {
+  margin: 26px 0;
+  min-width: 0;
+}
+.guide-sequence figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  color: #334d3c;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.guide-sequence figcaption > span {
+  font-size: 11px;
+  color: #596550;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.guide-bases {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+}
+.guide-bases > span {
+  display: grid;
+  place-items: center;
+  min-height: 45px;
+  padding: 6px 0;
+  font-family: Consolas, monospace;
+  font-size: clamp(16px, 2.2vw, 24px);
+  border: 1px solid #d7e0d0;
+  border-radius: 5px;
+  background: #f1f5ed;
+  color: #304f33;
+}
+.guide-bases > .rna-base {
+  background: #eee6f5;
+  color: #5e4172;
+  border-color: #d1c2dd;
+}
+.guide-bases > .changed-base {
+  background: #ffe7ae;
+  border: 2px solid #9b6b24;
+  color: #573b14;
+  font-weight: bold;
+}
+.guide-sequence > small {
+  display: block;
+  margin-top: 8px;
+  color: #75521f;
+}
+.guide-process {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #615071;
+  font-size: 13px;
+}
+.guide-process svg {
+  transform: rotate(90deg);
+}
+.guide-feedback {
+  border: 1px solid #c7d8be;
+  border-radius: 9px;
+  padding: 21px 23px;
+  background: #f2f6ee;
+  margin: 24px 0;
+}
+.guide-feedback > strong {
+  display: block;
+  color: #244d3d;
+  line-height: 1.5;
+  font-size: 17px;
+}
+.guide-feedback p {
+  color: #42583d;
+  font-size: 15px;
+  margin: 9px 0 0;
+}
+.guide-feedback .text-button {
+  margin-top: 14px;
+}
+.guide-codons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 26px 0;
+}
+.guide-codons > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #cec2da;
+  background: #f5f0f9;
+  border-radius: 9px;
+  padding: 18px 8px;
+  gap: 12px;
+}
+.guide-codons code {
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #5e4172;
+}
+.guide-codons svg {
+  transform: rotate(90deg);
+  color: #73617e;
+}
+.guide-codons strong {
+  font-size: 14px;
+}
+.guide-codons span {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #5a5262;
+}
+.guide-codons > .guide-stop {
+  background: #fff4df;
+  border-color: #ddc79c;
+}
+.guide-stop code {
+  color: #78521c;
+}
+.guide-chain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  gap: 8px;
+  list-style: none;
+  margin: 22px 0;
+}
+.guide-chain li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+  font-size: 14px;
+  padding: 14px 5px;
+  border: 1px solid #d5dece;
+  border-radius: 30px;
+  background: #eef3e7;
+  color: #304a2b;
+}
+.guide-chain li > span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #dce7d1;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+.guide-chain .changed-amino {
+  border: 2px solid #9b6b24;
+  background: #fff1cf;
+  color: #573b14;
+}
+.guide-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 24px 0;
+}
+.guide-comparison > div {
+  min-width: 0;
+  border: 1px solid #dce3d6;
+  border-radius: 8px;
+  padding: 16px;
+}
+.guide-comparison .guide-sequence {
+  margin: 0;
+}
+.guide-comparison .guide-sequence figcaption {
+  flex-direction: column;
+  gap: 5px;
+}
+.guide-comparison .guide-bases {
+  gap: 2px;
+}
+.guide-comparison .guide-bases > span {
+  font-size: 17px;
+  min-height: 37px;
+}
+.guide-comparison .guide-chain {
+  margin-bottom: 0;
+  gap: 5px;
+}
+.guide-comparison .guide-chain li {
+  font-size: 12px;
+  border-radius: 10px;
+}
+.guide-comparison .guide-chain-label {
+  font-size: 12px;
+  color: #42583d;
+  margin: 18px 0 0;
+}
+.guide-comparison .guide-chain-label + .guide-chain {
+  margin-top: 10px;
+}
+.guide-choice {
+  border: 0;
+  padding: 0;
+  margin: 26px 0;
+  min-width: 0;
+}
+.guide-choice legend {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.guide-choice label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 15px;
+  border: 1px solid #dbe2d5;
+  border-radius: 8px;
+  margin: 8px 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.guide-choice label:has(input:checked) {
+  background: #eaf1e3;
+  border-color: #7d966f;
+  color: #244d3d;
+}
+.guide-choice input {
+  margin: 4px 0 0;
+  accent-color: #244d3d;
+  flex-shrink: 0;
+}
+.guide-note {
+  margin: 28px 0;
+  font-size: 15px;
+}
+.guide-note > span {
+  font-weight: 400;
+  color: #596550;
+}
+.guide-note textarea {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.7;
+  resize: vertical;
+}
+.guide-navigation {
+  margin-top: 22px;
+}
+.guide-pause-note {
+  font-size: 12px;
+  text-align: center;
+  margin: 18px 0 26px;
+}
+.guide-replay {
+  margin: 18px 0 0;
+  display: flex;
+}
+.dna-guide > .detail {
+  margin-top: 28px;
+}
+.dna-guide > .detail .text-button {
+  margin-top: 18px;
+}
+.dna-notes-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 24px 0;
+}
+.dna-notes-heading p {
+  margin: 0;
+}
+.home-recap {
+  border-left: 3px solid #849b72;
+  padding: 11px 15px;
+  background: #edf2e5;
+  margin-top: 24px;
+  max-width: 470px;
+}
+.home-recap strong {
+  font-size: 13px;
+}
+.home-recap p {
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+.home-recap small {
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 1100px) {
+  .guide-comparison {
+    grid-template-columns: 1fr;
+  }
+  .guide-comparison .guide-chain li {
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .guide-topline {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .guide-topline .eyebrow {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+  .guide-map {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .guide-map button {
+    font-size: 11px;
+    padding: 10px 4px;
+    gap: 6px;
+  }
+  .guide-card {
+    padding: 23px 18px;
+    border-radius: 10px;
+  }
+  .guide-card h2 {
+    font-size: 27px;
+  }
+  .guide-card > p {
+    font-size: 15px;
+  }
+  .guide-bases {
+    gap: 2px;
+  }
+  .guide-bases > span {
+    min-height: 35px;
+    border-radius: 3px;
+  }
+  .guide-sequence figcaption {
+    flex-wrap: wrap;
+  }
+  .guide-takeaway,
+  .guide-feedback {
+    padding: 18px;
+  }
+  .guide-takeaway p,
+  .guide-feedback p {
+    font-size: 14px;
+  }
+  .guide-codons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-chain li,
+  .guide-comparison .guide-chain li {
+    font-size: 11px;
+  }
+  .guide-comparison > div {
+    padding: 12px;
+  }
+  .guide-comparison .guide-bases > span {
+    font-size: 14px;
+  }
+  .guide-navigation {
+    gap: 8px;
+  }
+  .guide-navigation .button {
+    padding: 12px;
+    font-size: 12px;
+  }
+  .guide-navigation .button svg {
+    width: 14px;
+  }
+  .guide-navigation .button.primary {
+    justify-content: space-between;
+    flex: 1;
+  }
+  .dna-notes-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

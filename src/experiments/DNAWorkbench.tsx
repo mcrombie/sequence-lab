@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import {
   aminoNames,
@@ -13,24 +12,27 @@ import {
   validDNA,
 } from '../science/sequence';
 import { Detail, LabHeading, ModelNote, Stat } from '../components/Shared';
+import { initialDnaWorkbench } from '../learning/dna';
+import type { DnaWorkbenchState } from '../learning/dna';
 
-export default function DNAWorkbench() {
-  const [input, setInput] = useState(BASELINE_DNA);
-  const [frame, setFrame] = useState(0);
-  const [position, setPosition] = useState(6);
-  const [kind, setKind] = useState<'substitute' | 'insert' | 'delete'>('substitute');
-  const [bases, setBases] = useState('C');
-  const [replication, setReplication] = useState(false);
+export default function DNAWorkbench({
+  state,
+  onChange,
+}: {
+  state: DnaWorkbenchState;
+  onChange: (patch: Partial<DnaWorkbenchState>) => void;
+}) {
+  const { input, frame, position, kind, bases, replication } = state;
+  const setInput = (value: string) => onChange({ input: value });
+  const setFrame = (value: number) => onChange({ frame: value });
+  const setPosition = (value: number) => onChange({ position: value });
+  const setKind = (value: DnaWorkbenchState['kind']) => onChange({ kind: value });
+  const setBases = (value: string) => onChange({ bases: value });
   const dna = normalizeDNA(input);
   const valid = validDNA(dna) && dna.length <= 90;
   const result = translate(valid ? dna : '', frame);
   const reset = () => {
-    setInput(BASELINE_DNA);
-    setFrame(0);
-    setPosition(6);
-    setKind('substitute');
-    setBases('C');
-    setReplication(false);
+    onChange({ ...initialDnaWorkbench });
   };
   const canMutate =
     valid &&
@@ -244,7 +246,7 @@ export default function DNAWorkbench() {
         <button
           className="button secondary small"
           disabled={!valid}
-          onClick={() => setReplication((v) => !v)}
+          onClick={() => onChange({ replication: !replication })}
         >
           {replication ? 'Hide' : 'Show'} a replication outcome
         </button>

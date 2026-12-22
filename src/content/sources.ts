@@ -6,8 +6,27 @@ export type Source = {
   url: string;
   kind: 'Biology' | 'Standards' | 'Company' | 'Methods';
   note?: string;
+  accessed?: string;
 };
 export const sources: Source[] = [
+  {
+    id: 'makingprotein',
+    accessed: '2026-12-22',
+    title: 'How do genes direct the production of proteins?',
+    publisher: 'NIH · MedlinePlus Genetics',
+    url: 'https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/',
+    kind: 'Biology',
+    note: 'Beginner walkthrough: transcription, translation, codons, and stop signals. Reviewed 2026-12-22.',
+  },
+  {
+    id: 'geneticcode',
+    accessed: '2026-12-22',
+    title: 'The genetic code · NHGRI genomics primer',
+    publisher: 'NIH · National Human Genome Research Institute',
+    url: 'https://www.genome.gov/sites/default/files/genome-old/pages/Research/IntramuralResearch/DIRCalendar/CTGA2014/CTGA2014_Lec01_color.pdf#page=10',
+    kind: 'Biology',
+    note: 'Walkthrough examples: GAA and GAG specify glutamate; GAC specifies aspartate. Reviewed 2026-12-22.',
+  },
   {
     id: 'dna',
     title: 'DNA replication mechanisms',

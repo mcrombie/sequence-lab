@@ -4,6 +4,10 @@ All examples are synthetic. The app distinguishes a mechanism supported by estab
 
 ## Sequence workbench
 
+The beginner walkthrough uses a separate 12-base synthetic coding fragment, `ATGGAATCTTAA`. In the standard genetic code it translates to methionine, glutamate, and serine, then stops at TAA. Editing base 6 from A to G changes GAA to GAG and preserves glutamate. Editing that same original A to C gives GAC and replaces glutamate with aspartate. Both edits are compared against the original fragment. The chain and change count are computed with the same translation functions as the full workbench.
+
+The walkthrough shows information flow, not a physical conversion of DNA into RNA: RNA is newly synthesized using the complementary template. Its simplified cell drawing is a context diagram, not a scale model. The three-amino-acid peptide is not a complete protein or receptor, and the diagrams do not predict folding or biological function. The reading frame and stop rule are fixed; the full workbench makes those controls available. NIH MedlinePlus and the NHGRI genetic-code table are linked beside the walkthrough.
+
 Input is coding DNA in the 5′→3′ direction, with whitespace removed and letters capitalized. Invalid bases produce an error instead of being silently discarded. The complementary strand is displayed 3′→5′; its reverse complement is available in the conventional 5′→3′ orientation. Coding-strand transcription replaces T with U.
 
 The complete 64-codon standard nuclear code is used. Translation starts at the selected frame offset, not at a predicted start site, and stops at the first stop codon. Later codons remain visible but are marked “after stop.” Incomplete terminal codons are reported and omitted from the peptide. A frame that does not start at the starter's AUG is labeled as a fragment translation.

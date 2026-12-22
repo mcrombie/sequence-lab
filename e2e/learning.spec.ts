@@ -21,7 +21,9 @@ test('desktop learning, persistent progress, glossary, and visit preparation', a
   await expect(page.getByRole('heading', { name: /Small sequences/ })).toBeVisible();
   await page.screenshot({ path: 'artifacts/desktop-home.png', fullPage: true });
   await page.getByRole('button', { name: 'The 30-minute orientation', exact: false }).click();
-  await expect(page.getByText('Your 30-minute path:', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Start with a question.' })).toBeVisible();
+  await page.getByText('More context and sources', { exact: true }).click();
+  await page.getByRole('button', { name: 'Read the full DNA lessons' }).click();
   await page.getByRole('button', { name: 'Mark read & next lesson' }).click();
   await expect(page.getByRole('heading', { name: 'Two strands, four bases' })).toBeVisible();
   await page.getByRole('button', { name: 'Mark module complete', exact: true }).click();

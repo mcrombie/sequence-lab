@@ -1,6 +1,6 @@
 # Sequence Lab: From DNA to the Immune Repertoire
 
-An independent, interactive biology field guide built for a beginner preparing to visit iRepertoire. It contains 28 short lessons, six working experiments, optional comprehension questions, a searchable glossary, and a printable visit guide.
+An independent, interactive biology field guide built for a beginner preparing to visit iRepertoire. Start with a six-step coached DNA walkthrough, then explore 28 short lessons, six working experiments, optional comprehension questions, a searchable glossary, and a printable visit guide.
 
 All sequences, counts, molecule pools, and gene-segment libraries used in the experiments are synthetic. No account, paid API, database, or scientific service is required. This project is not affiliated with or endorsed by iRepertoire.
 
@@ -31,14 +31,15 @@ After installation, the app runs locally without network access. Only external r
 
 ## How to learn
 
-- **Guided path:** begin with Module 1. Each module has **Learn the idea**, **Try the experiment**, and **Reflect & review** tabs. Mark lessons read as you go, then mark a module complete whenever you are ready. Quizzes never block navigation.
-- **30-minute orientation:** choose this itinerary on the home page. Spend about 4, 4, 6, 5, 6, and 5 minutes in the six modules. Read the highlighted summary, try the experiment, and continue. Visit notes remain available afterward.
-- **2–3-hour foundation:** follow the 28 lessons and six experiments, using the optional details and questions. Suggested module times total about 160 minutes.
+- **Begin with DNA:** Module 1 opens **Guided walkthrough**. Follow a small example through a cell overview, DNA letters, RNA, an amino-acid chain, a prediction and edit, and a personal recap. Each step introduces one action. Tap an underlined term for an inline definition; Escape closes it while its button is focused. Predictions and questions are optional.
+- **Pause and return:** choose **Pause here**, then **Continue your journey** on the home page to return to the exact activity. The DNA walkthrough remembers revealed results, predictions, edits, your explanation, and your confidence selection. **Finish for now** records walkthrough completion; it does not mark the entire DNA module complete.
+- **A little each day:** take the guided route at your own pace. DNA's **Open workbench** tab exposes all its controls. The original DNA lessons are under **More context and sources → Read the full DNA lessons**. Modules 2–6 retain their lessons, experiments, and optional reviews. Lesson positions are remembered across all modules.
+- **30-minute orientation:** this remains a suggested overview, not a mastery target. It begins with the new DNA walkthrough; later modules highlight summaries before their experiments. All steps and modules remain open, and you can stop whenever you like.
 - **Free exploration:** open any experiment immediately. Switch back to its lesson whenever a concept needs context.
 - **Glossary:** available from the top bar everywhere. Search by term or definition; Escape closes it.
 - **Prepare for your visit:** read the company summary and workflow, star conversation questions, and use **Print visit guide**. The full-course review is optional.
 
-Lesson checkmarks, user-marked module completion, mode, itinerary, and last module are saved in this browser's local storage under `sequence-lab.progress.v1`. They are specific to the browser and origin, so ports 5173 and 4173 have separate progress. Quiz choices, starred visit questions, and experiment settings are session interactions and are reset when their views are left. If storage is blocked, the app keeps working and tells you that progress is session-only.
+Lesson checkmarks, user-marked module completion, mode, itinerary, exact resume activity, lesson positions, DNA walkthrough state, and all DNA workbench controls are saved in this browser's local storage under `sequence-lab.progress.v1`. Existing saved progress is retained when the new fields are added. Values are validated on restore. Progress is specific to the browser and origin, so ports 5173 and 4173 have separate progress. Other experiments, module quiz choices, and starred visit questions still reset when their views are left. If storage is blocked, the app keeps working and tells you that progress is session-only. Personal walkthrough notes stay in browser storage and are not sent to a server.
 
 ## What works
 
@@ -76,9 +77,9 @@ npm run build
 npm run test:e2e
 ```
 
-- **30 unit and component tests:** codons, orientation, stop handling, mutations, assembly rules, alignment, entropy, sampling, FASTQ, quality filtering, UMI consensus, reference matching, local-storage recovery, quiz feedback, glossary behavior, and ungated navigation.
-- **Browser tests:** all six experiments, progress across reloads, glossary keyboard dismissal, visit review, and mobile layouts at 390 pixels. Tests use the production build and installed Microsoft Edge, in a separate headless profile.
-- **Accessibility:** automated WCAG A/AA checks of ten primary screens, plus semantic controls, visible focus, keyboard operation, reduced-motion support, and text alternatives. Automated checks are not a substitute for an independent accessibility evaluation.
+- **37 unit and component tests:** sequence calculations, mutations, receptor assembly, repertoire statistics, sequencing models, progress migration, exact resume, DNA workbench persistence, inline definitions, optional questions, and storage failure recovery.
+- **Eight browser scenarios:** all six experiments, the complete coached DNA journey, saved notes and edits across reloads, glossary keyboard dismissal, visit review, and mobile layouts at 390 pixels. Tests use the production build and installed Microsoft Edge, in a separate headless profile.
+- **Accessibility:** automated WCAG A/AA checks of eleven primary screens and all six mobile walkthrough steps after interaction, plus semantic controls, visible focus, keyboard operation, and text alternatives. Automated checks are not a substitute for an independent accessibility evaluation.
 - Browser artifacts are written to ignored `artifacts/` and `test-results/` folders. `artifacts/accessibility.json` records the audit results; PNG files show desktop and mobile screens.
 
 `npm run test:e2e` expects Microsoft Edge. On another operating system, install a Playwright browser and change `channel: 'msedge'` in `playwright.config.ts` to your installed browser, or omit the channel to use Playwright Chromium. Browser tests require permission to start local processes. Vitest uses worker threads to avoid unnecessary process-fork restrictions.
@@ -90,6 +91,7 @@ src/
   content/       Lessons, questions, glossary, research briefs, and source registry
   science/       Pure calculations and deterministic synthetic models
   experiments/   Six interactive lab views
+  learning/      Coached DNA walkthrough, state validation, and example calculations
   components/    Original diagrams, shared UI, glossary, and visit guide
   styles/        Experiment styles and readability refinements
   App.tsx        Navigation and guided learning experience

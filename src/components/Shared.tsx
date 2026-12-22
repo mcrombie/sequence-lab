@@ -166,7 +166,7 @@ export function SourcesPage() {
             </h3>
             <p>{s.publisher}</p>
             {s.note && <small>{s.note}</small>}
-            <small>Accessed {accessed}</small>
+            <small>Accessed {s.accessed ?? accessed}</small>
           </article>
         ))}
       </div>

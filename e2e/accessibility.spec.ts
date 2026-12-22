@@ -8,6 +8,7 @@ test('learning screens meet automated WCAG A and AA checks', async ({ page }) =>
   for (const route of [
     '',
     'module/dna/learn',
+    'module/dna/notes',
     'module/dna/experiment',
     'module/immune/experiment',
     'module/vdj/experiment',
