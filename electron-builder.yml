@@ -1,0 +1,30 @@
+appId: com.mcrombie.sequencelab
+productName: Sequence Lab
+directories:
+  output: release
+  buildResources: desktop/assets
+files:
+  - dist/**/*
+  - desktop/main.mjs
+  - desktop/policy.mjs
+  - desktop/assets/icon.ico
+  - package.json
+  - '!node_modules/**/*'
+asar: true
+npmRebuild: false
+win:
+  icon: desktop/assets/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Sequence Lab
+  uninstallDisplayName: Sequence Lab
+  deleteAppDataOnUninstall: false
+  runAfterFinish: false
+  artifactName: Sequence-Lab-Setup-${version}-${arch}.${ext}

@@ -1,0 +1,75 @@
+.progress-dialog-body {
+  padding: 0 27px 27px;
+  line-height: 1.65;
+}
+.progress-dialog-body > p {
+  margin: 0 0 22px;
+}
+.progress-dialog-body section {
+  border-top: 1px solid #d8e0ce;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+.progress-dialog-body h3 {
+  font-size: 19px;
+  margin: 0;
+}
+.progress-dialog-body section p {
+  margin: 9px 0 15px;
+}
+.backup-file-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.progress-dialog input[type='file'] {
+  max-width: 100%;
+  font-size: 14px;
+  padding: 10px;
+}
+.progress-dialog input::file-selector-button {
+  padding: 8px 12px;
+  margin-right: 12px;
+  background: #edf0e4;
+  border: 1px solid #8e9d85;
+  border-radius: 5px;
+  color: #193e32;
+  cursor: pointer;
+}
+.backup-preview {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #b8cdb4;
+  border-radius: 9px;
+  background: #f0f4e8;
+}
+.backup-error {
+  color: #9e332c;
+  padding-top: 18px;
+}
+.backup-notice {
+  color: #24513b;
+  padding-top: 18px;
+}
+@media (max-width: 1100px) {
+  .topbar-title {
+    max-width: 180px;
+  }
+}
+@media (max-width: 600px) {
+  .topbar-title {
+    display: none;
+  }
+  .topbar-actions .glossary-button {
+    font-size: 12px;
+    padding: 10px;
+    gap: 6px;
+  }
+}
+@media print {
+  .progress-dialog {
+    display: none;
+  }
+}

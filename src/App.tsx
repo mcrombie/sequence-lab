@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Clock3,
   Dna,
+  Download,
   ExternalLink,
   FlaskConical,
   Home,
@@ -21,6 +22,7 @@ import type { CourseModule } from './content/curriculum';
 import { ConceptDiagram, Helix, ModuleArt, moduleIcons } from './components/Visuals';
 import { Detail, Quiz, SourceLinks, SourcesPage } from './components/Shared';
 import Glossary from './components/Glossary';
+import ProgressDialog from './components/ProgressDialog';
 import VisitGuide from './components/VisitGuide';
 import { initialProgress, parseRoute, readProgress, storageKey } from './state';
 import type { Progress } from './state';
@@ -556,6 +558,7 @@ export default function App() {
   });
   const [saved, setSaved] = useState(true);
   const [glossary, setGlossary] = useState(false);
+  const [showProgress, setShowProgress] = useState(false);
   const [menu, setMenu] = useState(false);
   const route = parseRoute(hash);
   useEffect(() => {
@@ -717,8 +720,8 @@ export default function App() {
           </div>
           <p>
             {saved
-              ? 'Your progress stays in this browser.'
-              : 'Browser storage is unavailable. Progress lasts for this session.'}
+              ? 'Your progress stays in this app. Use Progress to keep a backup.'
+              : 'Local storage is unavailable. Export a backup to keep your progress.'}
           </p>
           <div className="sidebar-note">
             <span>INDEPENDENT BY DESIGN</span>
@@ -750,6 +753,10 @@ export default function App() {
               <i />
               {saved ? 'Progress saved locally' : 'Session progress only'}
             </span>
+            <button className="glossary-button" onClick={() => setShowProgress(true)}>
+              <Download size={16} />
+              Progress
+            </button>
             <button className="glossary-button" onClick={() => setGlossary(true)}>
               <BookOpen size={16} />
               Glossary
@@ -792,6 +799,17 @@ export default function App() {
         </main>
       </div>
       {glossary && <Glossary onClose={() => setGlossary(false)} navigate={navigate} />}
+      {showProgress && (
+        <ProgressDialog
+          progress={progress}
+          saved={saved}
+          onClose={() => setShowProgress(false)}
+          onImport={(restored) => {
+            setProgress(restored);
+            navigate('');
+          }}
+        />
+      )}
       <button
         className="mobile-glossary"
         aria-label="Open glossary"

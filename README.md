@@ -4,7 +4,26 @@ An independent, interactive biology field guide built for a beginner preparing t
 
 All sequences, counts, molecule pools, and gene-segment libraries used in the experiments are synthetic. No account, paid API, database, or scientific service is required. This project is not affiliated with or endorsed by iRepertoire.
 
-## Start the app
+## Windows desktop app
+
+Open **Sequence Lab** from the desktop or Start menu. The installed app includes its own runtime: no terminal, Node.js installation, or local server is needed. All lessons and experiments work offline; reference links open in your usual web browser.
+
+To install on another Windows 10/11 x64 computer, run `release/Sequence-Lab-Setup-1.0.0-x64.exe`. The installer creates shortcuts for the current Windows user. This personal build is unsigned; wider distribution should use a signed installer. Rebuild the installer when the source changes—the installed app does not update automatically.
+
+**Bring existing progress with you:** in the browser app, select **Progress → Export progress**. Open the desktop app, select **Progress**, choose the exported file, review it, then select **Use this progress**. Browser and desktop progress are separate until you transfer them. Backups include your personal DNA notes, so keep them somewhere appropriate.
+
+Developer commands:
+
+```powershell
+npm ci
+npm run desktop:start
+npm run desktop:build
+npm run test:desktop
+```
+
+`desktop:start` builds and opens the desktop app. `desktop:build` creates the Windows x64 installer and the unpacked app in ignored `release/`. `test:desktop` checks the packaged app, so build it first. See [desktop implementation and release notes](docs/DESKTOP.md) for packaging, data locations, and verification details.
+
+## Run in a browser
 
 Use Node.js 24 LTS and npm. Development and verification used Node 24.15.0 on Windows.
 
@@ -39,7 +58,7 @@ After installation, the app runs locally without network access. Only external r
 - **Glossary:** available from the top bar everywhere. Search by term or definition; Escape closes it.
 - **Prepare for your visit:** read the company summary and workflow, star conversation questions, and use **Print visit guide**. The full-course review is optional.
 
-Lesson checkmarks, user-marked module completion, mode, itinerary, exact resume activity, lesson positions, DNA walkthrough state, and all DNA workbench controls are saved in this browser's local storage under `sequence-lab.progress.v1`. Existing saved progress is retained when the new fields are added. Values are validated on restore. Progress is specific to the browser and origin, so ports 5173 and 4173 have separate progress. Other experiments, module quiz choices, and starred visit questions still reset when their views are left. If storage is blocked, the app keeps working and tells you that progress is session-only. Personal walkthrough notes stay in browser storage and are not sent to a server.
+Lesson checkmarks, user-marked module completion, mode, itinerary, exact resume activity, lesson positions, DNA walkthrough state, and all DNA workbench controls are saved locally under `sequence-lab.progress.v1`. Existing saved progress is retained when new fields are added. Values are validated on restore. Each browser origin and the desktop app have separate progress; use **Progress** to transfer a backup. Other experiments, module quiz choices, and starred visit questions still reset when their views are left. If storage is blocked, the app keeps working and tells you that progress is session-only; export a backup before closing. Personal walkthrough notes are not sent to a server.
 
 ## What works
 
@@ -77,8 +96,8 @@ npm run build
 npm run test:e2e
 ```
 
-- **37 unit and component tests:** sequence calculations, mutations, receptor assembly, repertoire statistics, sequencing models, progress migration, exact resume, DNA workbench persistence, inline definitions, optional questions, and storage failure recovery.
-- **Eight browser scenarios:** all six experiments, the complete coached DNA journey, saved notes and edits across reloads, glossary keyboard dismissal, visit review, and mobile layouts at 390 pixels. Tests use the production build and installed Microsoft Edge, in a separate headless profile.
+- **44 unit and component tests:** sequence calculations, mutations, receptor assembly, repertoire statistics, sequencing models, progress migration, exact resume, DNA workbench persistence, inline definitions, optional questions, storage failure recovery, and backup validation.
+- **Nine browser scenarios:** all six experiments, the complete coached DNA journey, saved notes and edits across reloads, glossary keyboard dismissal, visit review, progress export/import, and mobile layouts at 390 pixels. Tests use the production build and installed Microsoft Edge, in a separate headless profile on port 4187.
 - **Accessibility:** automated WCAG A/AA checks of eleven primary screens and all six mobile walkthrough steps after interaction, plus semantic controls, visible focus, keyboard operation, and text alternatives. Automated checks are not a substitute for an independent accessibility evaluation.
 - Browser artifacts are written to ignored `artifacts/` and `test-results/` folders. `artifacts/accessibility.json` records the audit results; PNG files show desktop and mobile screens.
 
